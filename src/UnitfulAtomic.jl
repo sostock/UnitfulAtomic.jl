@@ -243,6 +243,7 @@ julia> austrip(20u"nm")
 ```
 """
 austrip(x) = ustrip(auconvert(x))
+austrip(u::Units, x::Number) = auconvert(u::Units, x::Number) |> ustrip
 
 # In order to enable precompilation, some things need to be set at runtime
 __init__() = Unitful.register(UnitfulAtomic)
